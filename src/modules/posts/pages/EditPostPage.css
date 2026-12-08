@@ -1,0 +1,92 @@
+
+.edit-post-page {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.edit-post-header {
+  margin-bottom: 24px;
+}
+
+.edit-post-header h2 {
+  margin: 0 0 8px;
+}
+
+.edit-post-header p {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.edit-post-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.edit-post-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.edit-post-fields input,
+.edit-post-fields textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.edit-post-fields textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.edit-post-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.edit-post-actions button {
+  padding: 10px 18px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.edit-post-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.edit-post-success {
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  background: #d4edda;
+  color: #155724;
+}
+
+.post-viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.post-edit-button {
+  padding: 8px 14px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}

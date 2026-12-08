@@ -1,3 +1,4 @@
+
 import { useEffect, useState, type FormEvent, type ChangeEvent } from "react";
 import type { UserResponseModel } from "../../users/types";
 import type { UserRequestModel } from "../../users/types";
@@ -347,15 +348,72 @@ function LoginPage({ onLogin }: LoginPageProps) {
                   )}
                 </div>
 
-                <label htmlFor="profile-picture">Profile picture</label>
+                <label>Profile picture</label>
 
-                <input
-                  id="profile-picture"
-                  className="signup-file-input"
-                  type="file"
-                  accept="image/*"
-                  onChange={handleProfileChange}
-                />
+                <div
+                  style={{
+                    position: "relative",
+                    width: "100%",
+                    marginBottom: "8px",
+                  }}
+                >
+                  <input
+                    id="profile-picture"
+                    type="file"
+                    accept="image/*"
+                    onChange={handleProfileChange}
+                    aria-label="Choose profile picture"
+                    style={{
+                      position: "absolute",
+                      width: "1px",
+                      height: "1px",
+                      padding: 0,
+                      margin: "-1px",
+                      overflow: "hidden",
+                      clip: "rect(0, 0, 0, 0)",
+                      whiteSpace: "nowrap",
+                      border: 0,
+                    }}
+                  />
+
+                  <label
+                    htmlFor="profile-picture"
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "10px",
+                      width: "100%",
+                      minHeight: "52px",
+                      padding: "12px 16px",
+                      boxSizing: "border-box",
+                      background: "rgba(45, 100, 180, 0.18)",
+                      border: "2px dashed #548bd2",
+                      borderRadius: "10px",
+                      color: "#dceaff",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                      textAlign: "center",
+                    }}
+                  >
+                    <span style={{ fontSize: "1.3rem" }}>＋</span>
+                    {profilePicture ? "Change profile picture" : "Choose profile picture"}
+                  </label>
+
+                  <p
+                    style={{
+                      margin: "8px 0 0",
+                      color: profilePicture ? "#9ec8ff" : "#8ea6ca",
+                      fontSize: ".85rem",
+                      textAlign: "center",
+                      overflowWrap: "anywhere",
+                    }}
+                  >
+                    {profilePicture
+                      ? `Selected: ${profilePicture.name}`
+                      : "Click here to browse your files"}
+                  </p>
+                </div>
 
                 <p className="signup-file-info">
                   Maximum file size:{" "}
@@ -448,7 +506,7 @@ function LoginPage({ onLogin }: LoginPageProps) {
           </form>
         )}
 
-        <div className="login-footer">The Social Code</div>
+        <div className="login-footer">The Social Code - Yurpha Games</div>
       </section>
     </main>
   );

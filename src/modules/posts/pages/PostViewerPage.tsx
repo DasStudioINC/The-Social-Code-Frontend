@@ -263,6 +263,10 @@ function PostViewerPage() {
     ? `${USERS_URL}/profile/get/handle/${encodeURIComponent(creator.userHandle)}`
     : "";
 
+  const isPostOwner = Boolean(
+    userHandle && userHandle === selectedPost.userHandle,
+  );
+
   async function handleLike() {
     const user = getUser();
 
@@ -404,20 +408,41 @@ function PostViewerPage() {
               <span>{formatPostDate(selectedPost.postDate)}</span>
             </div>
 
-            <button
-              type="button"
-              className={`post-like-button ${liked ? "liked" : ""}`}
-              onClick={handleLike}
-              disabled={likeLoading || likeChecking}
-            >
-              {likeChecking
-                ? "Checking..."
-                : likeLoading
-                  ? "Updating..."
-                  : liked
-                    ? "♥ Unlike"
-                    : "♡ Like"}
-            </button>
+            <div className="post-viewer-actions">
+              {isPostOwner && (
+                <button
+                  type="button"
+                  className="post-edit-button"
+                  onClick={() =>
+                    navigate(
+                      `/post/edit/${encodeURIComponent(selectedPost.searchTitle)}`,
+                      {
+                        state: {
+                          postData: selectedPost,
+                        },
+                      },
+                    )
+                  }
+                >
+                  Edit Post
+                </button>
+              )}
+
+              <button
+                type="button"
+                className={`post-like-button ${liked ? "liked" : ""}`}
+                onClick={handleLike}
+                disabled={likeLoading || likeChecking}
+              >
+                {likeChecking
+                  ? "Checking..."
+                  : likeLoading
+                    ? "Updating..."
+                    : liked
+                      ? "♥ Unlike"
+                      : "♡ Like"}
+              </button>
+            </div>
           </div>
 
           {!creatorLoading && creator && (
