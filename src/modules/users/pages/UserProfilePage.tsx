@@ -1,5 +1,6 @@
+
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useLocation } from "react-router-dom";
 import type { UserResponseModel } from "../types";
 
 import { getData } from "../../../services/api";
@@ -22,6 +23,7 @@ const INTERACTION_URL = `${import.meta.env.VITE_API_URL || "http://localhost:808
 function UserProfilePage() {
   const { userHandle } = useParams();
   const nav = useNavigate();
+  const location = useLocation();
 
   const currentUserHandle = getUser()?.userHandle ?? "";
 
@@ -104,6 +106,21 @@ function UserProfilePage() {
     });
   }
 
+  function handleBack() {
+    const previousLocation = location.state?.previousLocation;
+
+    if (
+      previousLocation &&
+      typeof previousLocation === "string" &&
+      !previousLocation.includes("/edit")
+    ) {
+      nav(previousLocation);
+      return;
+    }
+
+    nav("/home", { replace: true });
+  }
+
   if (loading) {
     return <LoadingState />;
   }
@@ -134,6 +151,9 @@ function UserProfilePage() {
           {isOwnProfile && (
             <Link
               to={`/user_profile/${encodeURIComponent(userData.userHandle)}/edit`}
+              state={{
+                previousLocation: location.pathname,
+              }}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -183,7 +203,7 @@ function UserProfilePage() {
             />
           )}
 
-          <TSCButton t="Back" message="BACK" onClick={() => nav(-1)} />
+          <TSCButton t="Back" message="BACK" onClick={handleBack} />
         </div>
 
         <div className="desc">
