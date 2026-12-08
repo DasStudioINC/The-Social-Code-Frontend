@@ -1,0 +1,29 @@
+
+.post-panel {
+  width: 100%;
+  min-width: 0;
+  margin: 14px 0;
+  padding: clamp(16px, 2.5vw, 24px);
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(19, 31, 50, .98), rgba(13, 22, 37, .98));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .13);
+  cursor: pointer;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.post-panel:hover {
+  border-color: rgba(109, 156, 255, .42);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .24);
+}
+.post-panel:active { transform: scale(.995); }
+.post-panel h2 { margin: 17px 0 9px; overflow-wrap: anywhere; }
+.post-panel p { margin: 10px 0 0; overflow-wrap: anywhere; }
+.post-panel .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 15px;
+  color: var(--muted);
+  font-size: .78rem;
+}

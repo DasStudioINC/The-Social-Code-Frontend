@@ -1,0 +1,48 @@
+
+.post-list { width: 100%; min-width: 0; }
+.post-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 20px;
+  padding: 13px;
+  background: rgba(16, 27, 44, .82);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.post-search { position: relative; flex: 1; min-width: 150px; }
+.post-search > span {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-53%);
+  color: #8ea6ca;
+  font-size: 1.4rem;
+  pointer-events: none;
+}
+.post-search input { padding-left: 40px; }
+.post-pagination { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.post-pagination span { color: var(--muted); font-size: .85rem; }
+.post-pagination strong { color: #f3f7ff; }
+.secondary-button { background: #1a2b45; border-color: var(--border); }
+.list-status, .list-error { padding: 14px 4px; }
+.list-error { color: #ff9298; }
+.empty-posts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 48px 18px;
+  color: var(--muted);
+  text-align: center;
+  background: rgba(16, 27, 44, .55);
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+}
+.empty-posts strong { color: #e8efff; font-size: 1.05rem; }
+@media (max-width: 620px) {
+  .post-list-toolbar { flex-direction: column; align-items: stretch; padding: 10px; }
+  .post-pagination { justify-content: space-between; }
+  .post-pagination button { flex: 1; padding-inline: 8px; }
+}
