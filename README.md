@@ -25,8 +25,113 @@ It comes with code editor style syntaxing
 - ESLint
 - TypeScript ESLint
 - Vite React Plugin
+
+
+All you have to do is run
+ - npm install
+
+inside the project's folder
+then you can run it locally
+by running this command
+
+- npm run dev -- --host
+- or 
+- npm run dev
+
+
 </h4>
 
+<h5> ## Project Structure
+
+```text
+src/
+│
+├── components/
+│   └── ui/
+│       ├── file/
+│       │   ├── AudioPlayer.tsx
+│       │   ├── FileLoader.tsx
+│       │   ├── ImageViewer.tsx
+│       │   ├── MediaHookUp.tsx
+│       │   ├── PDFViewer.tsx
+│       │   ├── TextViewer.tsx
+│       │   └── VideoPlayer.tsx
+│       │
+│       ├── PostUI/
+│       │   ├── PostListContainer.tsx
+│       │   ├── PostPannel.tsx
+│       │   ├── PostList.css
+│       │   └── PostPannel.css
+│       │
+│       ├── ErrorBanner.tsx
+│       ├── Layout.tsx
+│       ├── LoadingState.tsx
+│       ├── Seperator.tsx
+│       ├── SubscriptionBadge.tsx
+│       ├── TextBlock.tsx
+│       ├── TSCButton.tsx
+│       ├── UserInfoBanner.tsx
+│       ├── UserSmallBanner.tsx
+│       └── Layout.css
+│
+├── modules/
+│   ├── home/
+│   │   └── pages/
+│   │       └── HomePage.tsx
+│   │
+│   ├── interactions/
+│   │   ├── components/
+│   │   │   ├── styles/
+│   │   │   │   ├── CommentListViewer.css
+│   │   │   │   └── CommentPannel.css
+│   │   │   ├── CommentListViewer.tsx
+│   │   │   └── CommentPannel.tsx
+│   │   └── types.ts
+│   │
+│   ├── login/
+│   │   └── pages/
+│   │       └── LoginPage.tsx
+│   │
+│   ├── posts/
+│   │   ├── pages/
+│   │   │   ├── EditPostPage.tsx
+│   │   │   ├── EditPostPage.css
+│   │   │   ├── PostViewerPage.tsx
+│   │   │   └── PostViewerPage.css
+│   │   └── types.ts
+│   │
+│   ├── uploader/
+│   │   └── pages/
+│   │       └── UploadPage.tsx
+│   │
+│   └── users/
+│       ├── pages/
+│       │   ├── EditUserPage.tsx
+│       │   └── UserProfilePage.tsx
+│       ├── UserProfilePage.css
+│       └── types.ts
+│
+├── routes/
+│   └── index.tsx
+│
+├── services/
+│   └── api.ts
+│
+├── utils/
+│   ├── date.ts
+│   └── storage.ts
+│
+├── App.tsx
+├── index.css
+└── main.tsx
+```
+
+</h5>
+
+<h3>backend URL: tsc-db.yurphagames.net</h3>
+<h3>frontend URL: thesocialcode.yurphagames.net</h3>
+
+<h4>!! No environment variables needed !!</h4>
 <h2> Home Page </H2>
 <p align="center">
   <img src="screenshots/Home.png" width="800">
