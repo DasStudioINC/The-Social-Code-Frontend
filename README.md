@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="screenshots/banner.png" width="100%" alt="The Social Code Banner">
+  <img src="screenshots/Banner.png" width="100%" alt="The Social Code Banner">
 </p>
 
 <h2> Home Page </H2>
