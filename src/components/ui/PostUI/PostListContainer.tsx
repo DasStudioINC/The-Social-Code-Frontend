@@ -46,7 +46,7 @@ function PostListViewBox({ userHandle = "" }: Props) {
     let cancelled = false;
 
     async function findLastPage() {
-      if (order !== "oldest" || lastIndex !== null) return;
+      if (order !== "newest" || lastIndex !== null) return;
 
       setFindingLastIndex(true);
       setError(null);
@@ -69,8 +69,10 @@ function PostListViewBox({ userHandle = "" }: Props) {
           if (cancelled) return;
 
           if (data.length === 0) {
-            setLastIndex(Math.max(1, page - 1));
-            setIndex(Math.max(1, page - 1));
+            const lastPage = Math.max(1, page - 1);
+
+            setLastIndex(lastPage);
+            setIndex(lastPage);
             return;
           }
 
@@ -100,7 +102,7 @@ function PostListViewBox({ userHandle = "" }: Props) {
     let cancelled = false;
 
     async function fetchPosts() {
-      if (order === "oldest" && lastIndex === null) return;
+      if (order === "newest" && lastIndex === null) return;
 
       setLoading(true);
       setError(null);
@@ -152,9 +154,9 @@ function PostListViewBox({ userHandle = "" }: Props) {
     if (loading) return;
 
     if (order === "newest") {
-      setIndex((previous) => previous + 1);
-    } else {
       setIndex((previous) => Math.max(1, previous - 1));
+    } else {
+      setIndex((previous) => previous + 1);
     }
   }
 
@@ -162,11 +164,11 @@ function PostListViewBox({ userHandle = "" }: Props) {
     if (loading) return;
 
     if (order === "newest") {
-      setIndex((previous) => Math.max(1, previous - 1));
-    } else {
       setIndex((previous) =>
         Math.min(lastIndex ?? previous, previous + 1),
       );
+    } else {
+      setIndex((previous) => Math.max(1, previous - 1));
     }
   }
 
@@ -213,8 +215,8 @@ function PostListViewBox({ userHandle = "" }: Props) {
             disabled={
               loading ||
               findingLastIndex ||
-              (order === "newest" && index === 1) ||
-              (order === "oldest" && index === lastIndex)
+              (order === "newest" && index === lastIndex) ||
+              (order === "oldest" && index === 1)
             }
           >
             Previous
@@ -232,7 +234,8 @@ function PostListViewBox({ userHandle = "" }: Props) {
               loading ||
               findingLastIndex ||
               posts.length === 0 ||
-              (order === "oldest" && index === 1)
+              (order === "newest" && index === 1) ||
+              (order === "oldest" && index === lastIndex)
             }
           >
             Next
@@ -242,7 +245,7 @@ function PostListViewBox({ userHandle = "" }: Props) {
 
       {(loading || findingLastIndex) && (
         <p className="list-status">
-          {findingLastIndex ? "Finding oldest posts…" : "Loading posts…"}
+          {findingLastIndex ? "Finding newest posts…" : "Loading posts…"}
         </p>
       )}
 
